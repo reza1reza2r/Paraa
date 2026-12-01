@@ -15,7 +15,7 @@ Node.js نسخه 18 یا بالاتر
    یا
    node index.js
 3) در بخش Environment Variables این متغیرها را تعریف کنید:
-   PORT = پورت اختصاص داده‌شده توسط Wispbyte
+   PORT = 12063 (یا پورت اختصاص داده‌شده توسط Wispbyte)
    ADMIN_PASSWORD = یک رمز عبور قوی برای ورود مدیریت
    NODE_ENV = production
 4) سرور را Restart کنید و آدرس اختصاصی سایت را باز کنید.
