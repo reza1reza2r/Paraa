@@ -8,8 +8,7 @@ const path=require('path');
 const crypto=require('crypto');
 const app=express();
 const ROOT=__dirname, DATA=path.join(ROOT,'data','products.json');
-const PORT=process.env.PORT||12063, ADMIN_PASSWORD=process.env.ADMIN_PASSWORD;
-if(!ADMIN_PASSWORD){console.error('Set ADMIN_PASSWORD in environment');process.exit(1)}
+const PORT=process.env.PORT||12063, ADMIN_PASSWORD=process.env.ADMIN_PASSWORD||'parsaali';
 app.disable('x-powered-by');
 app.use(express.json({limit:'20mb'}));
 
@@ -42,5 +41,5 @@ app.get('/api/products',(req,res)=>res.json(read()));
 app.post('/api/products',auth,(req,res)=>{const p=req.body;if(!p.name||!p.image)return res.status(400).json({error:'نام و تصویر محصول الزامی است'});const items=read();p.id=p.id||('g'+crypto.randomUUID());p.created=Date.now();p.updated=Date.now();items.unshift(p);write(items);res.status(201).json(p)});
 app.put('/api/products/:id',auth,(req,res)=>{const items=read(),i=items.findIndex(x=>x.id===req.params.id);if(i<0)return res.status(404).json({error:'محصول پیدا نشد'});const p={...items[i],...req.body,id:items[i].id,created:items[i].created,updated:Date.now()};if(!p.name||!p.image)return res.status(400).json({error:'نام و تصویر محصول الزامی است'});items[i]=p;write(items);res.json(p)});
 app.delete('/api/products/:id',auth,(req,res)=>{const items=read(),next=items.filter(x=>x.id!==req.params.id);if(next.length===items.length)return res.status(404).json({error:'محصول پیدا نشد'});write(next);res.status(204).end()});
-app.use(express.static(ROOT,{index:'index.html'}));
+app.get('/admin',(req,res)=>res.sendFile(path.join(ROOT,'admin.html')));\napp.use(express.static(ROOT,{index:'index.html'}));
 app.listen(PORT,'0.0.0.0',()=>console.log(`GOLDA running on port ${PORT}`));
