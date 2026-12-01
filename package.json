@@ -1,0 +1,13 @@
+{
+  "name": "golda-organic-wispbyte",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GOLDA ORGANIC website - self-contained Node.js server for Wispbyte/VPS",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}
